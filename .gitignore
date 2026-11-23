@@ -1,0 +1,13 @@
+﻿dataset/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+!.env.example
+*.log
+spark-warehouse/
+metastore_db/
+.idea/
+.vscode/
+*.tmp
