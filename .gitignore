@@ -11,3 +11,7 @@ metastore_db/
 .idea/
 .vscode/
 *.tmp
+# Generated experiment exports
+experiments/*.tsv
+experiments/results.csv
+experiments/figures/
