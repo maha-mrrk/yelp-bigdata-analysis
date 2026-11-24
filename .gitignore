@@ -15,3 +15,6 @@ metastore_db/
 experiments/*.tsv
 experiments/results.csv
 experiments/figures/
+
+# Historical benchmark backup
+experiments/results_backup.csv
