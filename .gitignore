@@ -13,8 +13,8 @@ metastore_db/
 *.tmp
 # Generated experiment exports
 experiments/*.tsv
-experiments/results.csv
 experiments/figures/
 
 # Historical benchmark backup
 experiments/results_backup.csv
+handoff/
