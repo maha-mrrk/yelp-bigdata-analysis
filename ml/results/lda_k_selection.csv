@@ -1,0 +1,7 @@
+sentiment,k,n_docs,log_perplexity,fit_time_s
+negatif,5,18909,7.3168,21.2
+negatif,8,18909,7.3429,19.2
+negatif,10,18909,7.3829,19.4
+positif,5,20000,7.3497,28.6
+positif,8,20000,7.3887,25.2
+positif,10,20000,7.4174,28.1

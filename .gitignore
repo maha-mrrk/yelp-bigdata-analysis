@@ -18,3 +18,8 @@ experiments/figures/
 # Historical benchmark backup
 experiments/results_backup.csv
 handoff/
+
+handoff/
+*.parquet
+*.zip
+ml/saved_models/

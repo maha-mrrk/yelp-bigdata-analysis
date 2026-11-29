@@ -1,0 +1,10 @@
+pyspark>=3.5
+pandas
+pyarrow
+numpy
+scikit-learn
+matplotlib
+seaborn
+wordcloud
+psutil
+nbformat

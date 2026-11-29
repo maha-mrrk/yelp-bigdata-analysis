@@ -1,0 +1,11 @@
+# Commentaires des figures (2 phrases chacune) - reports/figures/
+- **s2_distribution_notes.png** : 69,7 % des avis ont 4 ou 5 etoiles, les 5 etoiles representant a eux seuls 44,4 %. Ce desequilibre explique le recours a la ponderation des classes.
+- **s2_evolution_annuelle.png** : le nombre d'avis croit fortement jusqu'en 2017 (2018 est partiel), tandis que la note moyenne reste stable entre 3,7 et 4,0. L'augmentation du volume ne s'accompagne donc pas d'une degradation de la note.
+- **s2_sentiment_par_mois.png** : la part de positifs reste autour de 69 % et celle de negatifs autour de 18 % sur toute la periode. La repartition est stable, avec des variations mensuelles faibles.
+- **s2_longueur_par_note.png** : les avis negatifs font environ 126 mots contre 84 pour les avis a 5 etoiles. Les clients mecontents ecrivent plus longuement.
+- **s2_top_flop_entreprises.png** : les meilleurs etablissements depassent 4,6 etoiles et les moins bons restent sous 2,8, avec au moins 50 avis chacun. L'ecart montre une forte dispersion de la qualite percue.
+- **s2_confusion_matrix_lr.png / _nb.png** : la diagonale domine, mais la classe neutre est la plus confondue (rappel ~54 % pour LR). Les avis a 3 etoiles melangent eloges et critiques.
+- **s2_comparaison_modeles.png** : la regression logistique depasse Naive Bayes sur les trois metriques (exactitude 0,81 contre 0,74). Naive Bayes reste tres rapide a entrainer.
+- **s2_lda_choix_k.png** : la log-perplexite augmente legerement avec k, mais le choix de k doit aussi tenir compte de la lisibilite des themes.
+- **s2_wordcloud_positifs / negatifs.png** : les avis positifs sont domines par great, good, best, amazing, friendly, delicious, tandis que les negatifs mettent en avant des mots narratifs (told, asked, said, minutes, manager, rude) qui racontent un incident de service. Les mots neutres (food, service, time) et meme good apparaissent dans les deux, ce qui rappelle l'effet des negations ("not good").
+- **s2_e6_pandas_vs_spark.png, s2_e7_formats_fichiers.png** : *a rediger apres TON execution de `run_e4_e5.py`* (temps, pic memoire, taille disque).

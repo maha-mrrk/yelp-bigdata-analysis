@@ -1,0 +1,8 @@
+etape,lignes_apres,lignes_supprimees
+Donnees recues (Parquet de Student 1),100000,0
+Suppression des doublons review_id,100000,0
+Suppression des lignes sans texte (null ou vide),100000,0
+Suppression des lignes sans note,100000,0
+Notes entieres comprises entre 1 et 5,100000,0
+Dates valides,100000,0
+Identifiants business_id / user_id presents,100000,0
