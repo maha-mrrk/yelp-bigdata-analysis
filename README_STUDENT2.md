@@ -15,6 +15,7 @@ Ordre d'execution (depuis la racine du depot, donnees dans `handoff/reviews_100k
 | 8 | `notebooks/finetune_distilbert.ipynb` sur Colab (GPU T4) | `distilbert_*.csv` -> a copier dans `ml/results/` |
 | 9 | `python ml/build_final_table.py` | `ml/results/final_comparison_table.csv` |
 | 10 | `python viz/generate_visualizations.py` | figures `reports/figures/s2_*.png` |
+| 11 | `python -m streamlit run dashboard/app.py` | tableau de bord (lit les CSV et figures déjà calculés) |
 
 Docs : `docs/donnees.md`, `docs/interpretations_sql.md`, `docs/modeles_et_limites.md`, `docs/figures_commentaires.md`.
 Experiences : les noms `E6_Pandas_vs_Spark` (plan : E4) et `E7_File_Formats` (plan : E5) evitent la confusion avec les E4/E5 (MapReduce/Spark Average Rating) du guide de passation de Student 1.
