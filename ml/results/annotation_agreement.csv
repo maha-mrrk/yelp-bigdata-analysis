@@ -1,0 +1,4 @@
+indicateur,valeur
+accord_inter_annotateurs_50_communs,0.94
+kappa_cohen_50_communs,0.8956
+accord_humains_vs_etoiles_200,0.915
