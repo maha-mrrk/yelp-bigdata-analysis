@@ -8,3 +8,4 @@ seaborn
 wordcloud
 psutil
 nbformat
+streamlit

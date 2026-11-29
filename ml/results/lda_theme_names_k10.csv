@@ -1,0 +1,21 @@
+sentiment,k,topic_id,nom
+negatif,10,0,Vidange auto et pharmacie (mixte)
+negatif,10,1,Restaurant thaï et location de voitures (mixte)
+negatif,10,2,Bars et restaurants
+negatif,10,3,Location de voitures et service client
+negatif,10,4,Glaces et massage (mixte)
+negatif,10,5,Cabinets dentaires et médicaux
+negatif,10,6,Hôtels et chambres
+negatif,10,7,Récits de déception (générique)
+negatif,10,8,Bagels et açaï
+negatif,10,9,Restauration générale (générique)
+positif,10,0,Restaurants thaïlandais
+positif,10,1,Fraîcheur et accueil
+positif,10,2,Glaces et desserts
+positif,10,3,Marché fermier / Schlafly
+positif,10,4,Service et personnel
+positif,10,5,Pâtisseries et donuts
+positif,10,6,Cuisine mexicaine et petit-déjeuner
+positif,10,7,Cafés et pho
+positif,10,8,Pizzeria conviviale
+positif,10,9,Restauration générale (générique)
