@@ -141,6 +141,8 @@ def main():
     ap.add_argument("--tmp", default="handoff/tmp_formats")
     ap.add_argument("--volumes", type=int, nargs="+", default=[10000, 50000, 100000])
     ap.add_argument("--output", default="experiments/results_student2_e4_e5.csv")
+    ap.add_argument("--skip-e6", action="store_true",
+                    help="ne lance que E7 (formats de fichiers)")
     ap.add_argument("--skip-e7", action="store_true",
                     help="ne lance que E6 (utile sous Windows sans winutils)")
     ap.add_argument("--append-results", action="store_true",
@@ -155,18 +157,19 @@ def main():
     full_pdf = pd.read_parquet(a.input)
     rec = []
 
-    # ---------- E4 ----------
-    for n in a.volumes:
-        pdf = full_pdf.iloc[:n].reset_index(drop=True)
-        sdf = spark.createDataFrame(pdf).cache()
-        sdf.count()                                  # donnees en memoire avant mesure
-        for name, fn, data in [("pandas", pandas_job, pdf), ("Spark_local[2]", spark_job, sdf)]:
-            times, med, peak = measure(fn, data)
-            print(f"E4 {n:>7} {name:<15} mediane={med:>8.3f}s  pic_memoire={peak:>8.1f} Mo")
-            for i, t in enumerate(times, 1):
-                rec.append(dict(experience="E6_Pandas_vs_Spark", volume=f"{n // 1000}k", configuration=name, run=i,
-                                secondes=t, date=today, mediane_s=med, pic_memoire_mo=peak, taille_disque_mo=None))
-        sdf.unpersist()
+    if not a.skip_e6:
+        # ---------- E4 ----------
+        for n in a.volumes:
+            pdf = full_pdf.iloc[:n].reset_index(drop=True)
+            sdf = spark.createDataFrame(pdf).cache()
+            sdf.count()                                  # donnees en memoire avant mesure
+            for name, fn, data in [("pandas", pandas_job, pdf), ("Spark_local[2]", spark_job, sdf)]:
+                times, med, peak = measure(fn, data)
+                print(f"E6 {n:>7} {name:<15} mediane={med:>8.3f}s  pic_memoire={peak:>8.1f} Mo")
+                for i, t in enumerate(times, 1):
+                    rec.append(dict(experience="E6_Pandas_vs_Spark", volume=f"{n // 1000}k", configuration=name, run=i,
+                                    secondes=t, date=today, mediane_s=med, pic_memoire_mo=peak, taille_disque_mo=None))
+            sdf.unpersist()
 
     if not a.skip_e7:
         # ---------- E5 ----------
@@ -182,20 +185,24 @@ def main():
             assert n_rows == n, f"{fmt}: {n_rows} lignes relues au lieu de {n}"
             n_years = read_and_aggregate(spark, fmt, path, writer)
             times, med, _ = measure(read_and_aggregate, spark, fmt, path, writer)
-            print(f"E5 {fmt:<8} taille={size:>8.2f} Mo  mediane={med:>7.3f}s  (lignes relues={n_rows}, ecrit par {writer})")
+            print(f"E7 {fmt:<8} taille={size:>8.2f} Mo  mediane={med:>7.3f}s  (lignes relues={n_rows}, ecrit par {writer})")
             for i, t in enumerate(times, 1):
                 rec.append(dict(experience="E7_File_Formats", volume=f"{n // 1000}k", configuration=fmt, run=i,
                                 secondes=t, date=today, mediane_s=med, pic_memoire_mo=None, taille_disque_mo=size))
         shutil.rmtree(a.tmp, ignore_errors=True)
 
-    out = pd.DataFrame(rec)
+    new = pd.DataFrame(rec)
+    out = new
+    if os.path.exists(a.output):     # ne pas ecraser les mesures deja presentes (ex. E6 puis E7)
+        prev = pd.read_csv(a.output)
+        out = pd.concat([prev[~prev.experience.isin(new.experience.unique())], new], ignore_index=True)
     out.to_csv(a.output, index=False)
     merge_cols = ["experience", "volume", "configuration", "run", "secondes", "date"]
     merge_path = os.path.join(os.path.dirname(a.output), "results_student2_for_merge.csv")
     out[merge_cols].to_csv(merge_path, index=False)
     if a.append_results:
         target = os.path.join(os.path.dirname(a.output), "results.csv")
-        out[merge_cols].to_csv(target, mode="a", index=False, header=not os.path.exists(target))
+        new[merge_cols].to_csv(target, mode="a", index=False, header=not os.path.exists(target))
         print("Lignes ajoutees a", target)
     print("Ecrit :", a.output, "et", merge_path)
     spark.stop()
